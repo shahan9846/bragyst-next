@@ -1,0 +1,52 @@
+/* About banner, option 2: editorial layout, real work in two slow columns */
+.pb { overflow: hidden; background: #17100c; color: var(--white); }
+.pb__inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(2rem, 6vw, 6rem); height: clamp(600px, 88vh, 720px); }
+.pb__text { align-self: center; padding-top: var(--header-h); }
+.pb__text > * { animation: pb-in .9s var(--ease) both; }
+.pb__text > :nth-child(2) { animation-delay: .08s; }
+.pb__text > :nth-child(3) { animation-delay: .16s; }
+.pb__text > :nth-child(4) { animation-delay: .24s; }
+.pb__text > :nth-child(5) { animation-delay: .32s; }
+.pb__crumb { display: flex; gap: .7rem; margin: 0 0 1.75rem; padding: 0; list-style: none; font-size: .72rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.pb__crumb li + li::before { content: "—"; margin-right: .7rem; }
+.pb__crumb [aria-current] { color: var(--orange); }
+.pb__title { margin: 0; max-width: 15ch; color: var(--white); font-size: clamp(1.89rem, 0.9rem + 2.79vw, 3.28rem); font-weight: 500; line-height: 1.12; letter-spacing: -.03em; }
+.pb__title span { color: var(--orange); }
+.pb__lead { max-width: 46ch; margin: 1.5rem 0 0; font-size: 1.05rem; line-height: 1.75; color: rgba(255,255,255,.66); }
+.pb__cta { display: inline-flex; align-items: center; gap: .9rem; margin-top: 2.25rem; padding: 0.8rem 1.35rem; border-radius: var(--radius-pill); background: var(--orange); color: var(--on-orange); font-size: .92rem; font-weight: 600; transition: background .3s; }
+.pb__cta:hover { background: var(--white); }
+.pb__cta .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform .3s var(--ease); }
+.pb__cta:hover .icon { transform: translateX(5px); }
+.pb__facts { display: flex; gap: clamp(2rem, 4vw, 3.5rem); margin: 3rem 0 0; padding-top: 1.5rem; max-width: 460px; border-top: 1px solid rgba(255,255,255,.14); }
+.pb__facts dt { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+.pb__facts dd { margin: .35rem 0 0; font-size: .95rem; font-weight: 500; }
+
+.pb__work { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-height: 0; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 82%, transparent); }
+.pb-col { height: max-content; animation: pb-scroll 50s linear infinite; }
+.pb-col--down { animation-direction: reverse; animation-duration: 62s; }
+.pb-track { display: grid; gap: 16px; padding-bottom: 16px; }
+.pb-shot { margin: 0; overflow: hidden; aspect-ratio: 9 / 16; border-radius: 8px; background: #241a14; }
+.pb-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+@keyframes pb-scroll { to { transform: translateY(-50%); } }
+@keyframes pb-in { from { opacity: 0; transform: translateY(16px); } }
+@media (max-width: 900px) {
+  .pb__inner { grid-template-columns: 1fr; height: auto; padding-bottom: 3.5rem; }
+  .pb__text { padding-top: calc(var(--header-h) + 2.5rem); }
+  .pb__work { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pb-col, .pb__text > * { animation: none; } }
+@media (min-width: 901px) { .pb__work { margin-top: var(--header-h); } }
+
+/* Title like about.html: orange name with underline, smaller size */
+.pb__title { max-width: none; font-size: clamp(1.64rem, 1.07rem + 1.64vw, 2.54rem); font-weight: 600; }
+@keyframes pb-line { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .pb__title span::after { animation: none; } }
+
+/* Banner height (from new changes style.css) */
+:root { --banner-h: 580px; }
+@media (max-width: 960px) { :root { --banner-h: 500px; } }
+main > .pb.pb { box-sizing: border-box; height: auto; min-height: var(--banner-h); padding-top: 0; }
+@media (min-width: 901px) { main > .pb.pb .pb__inner { height: var(--banner-h); } }
+/* Subnav sits under the hero now, not under the fixed header */
+.pb + .subnav--top { padding-top: 0; }
